@@ -148,15 +148,19 @@ figgate init --agents codex,copilot
 
 ## Honest Comparison vs Existing Tools
 
-| Capability | `figgate` | Pure Prompt Skill Packs | `SciencePlots` | VLM Diagram Generators (`PaperBanana` etc.) |
-| :--- | :---: | :---: | :---: | :---: |
-| **Deterministic PDF Type-3 & Font-Embedding Check** | **Yes** | No | No | No |
-| **Exact Scaled Printed Font Size & BBox Collision** | **Yes** | No | No | No |
-| **Exact Machado (2009) CVD + CIEDE2000 `ΔE2000`** | **Yes** | No | No | No |
-| **Zero-Execution Cross-Language (Python / R / MATLAB / Origin)** | **Yes** | Prompt only | Python only | Concept diagrams only |
-| **Red-Box Visual Overlay + MCP Self-Healing Loop** | **Yes** | No | No | No |
-| **CI `--strict` Exit Code Gate for Paper Repos** | **Yes** | No | No | No |
+| Capability | `figgate` | `Tavotto` *(Desktop GUI)* | Pure Prompt Skill Packs | `SciencePlots` | VLM Diagram Generators |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **License** | **MIT** | AGPL-3.0 | Mixed | MIT | Mixed |
+| **Runtime Footprint** | **Pure CLI/MCP (~120 ms, zero GUI)** | Heavy desktop GUI app | Markdown prompts | Python rcParams | VLM API calls |
+| **Deterministic PDF Type-3 & Font-Embedding Check** | **Yes** | Partial | No | No | No |
+| **Exact Scaled Printed Font Size & BBox Collision** | **Yes** | Partial | No | No | No |
+| **Exact Machado (2009) CVD + CIEDE2000 `ΔE2000`** | **Yes** | No | No | No | No |
+| **Zero-Execution Cross-Language (Python / R / MATLAB / Origin)** | **Yes** | Yes | Prompt only | Python only | Concept diagrams only |
+| **Red-Box Visual Overlay + MCP Self-Healing Loop** | **Yes** | GUI-centric | No | No | No |
+| **CI `--strict` Exit Code Gate for Paper Repos** | **Yes** | No | No | No | No |
 
+> **Reproducible Accuracy & Latency Benchmarks**: See [`docs/BENCHMARKS.md`](./docs/BENCHMARKS.md) — **100.0% defect recall, 0.0% false-positive rate** (including `viridis` continuous heatmaps & 1D colorbars) across a 14-case Nature/Science/IEEE/NeurIPS/Cell/PNAS PDF/SVG/PNG benchmark suite.
+>
 > **Pairs cleanly with deterministic plotting engines**: Use [`OptiVis-Toolkit`](https://github.com/wycjyfsy888-stack/OptiVis-Toolkit) (or `matplotlib` / `ggplot2` / MATLAB) to *generate* figures, and use **`figgate`** as the language-agnostic *quality gate* before submission.
 
 ---

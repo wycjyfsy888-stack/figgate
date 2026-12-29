@@ -58,6 +58,8 @@ uvx --from git+https://github.com/wycjyfsy888-stack/figgate.git figgate init
 | `cell` | Cell Press | 85.0 mm / 174.0 mm | >= 6.0 pt | 300 / 500 DPI | 是 |
 | `pnas` | PNAS | 87.0 mm / 178.0 mm | >= 6.0 pt | 300 / 600 DPI | 是 |
 
+> **可复现准确率与耗时基准评测**：见 [`docs/BENCHMARKS.md`](./docs/BENCHMARKS.md) —— 覆盖 6 大顶刊 PDF/SVG/PNG 的 14 组实测集达到 **100.0% 缺陷检出率、0.0% 误报率**（含连续 `viridis` 热力图与 1D Colorbar 压测），对比重型 AGPL-3.0 桌面工具（如 `Tavotto`），`figgate` 以 **MIT 开源 + 零 GUI + ~120 ms CI `--strict` 门禁** 彻底降维打击。
+>
 > 搭配使用更佳：用 [`OptiVis-Toolkit`](https://github.com/wycjyfsy888-stack/OptiVis-Toolkit)（或 Matplotlib / R ggplot2 / MATLAB）**画图**，用 **`figgate`** 做投稿前零幻觉**质检门禁**。
 
 ---
