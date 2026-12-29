@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "figgate"
+version = "1.0.0"
+description = "Zero-execution PDF/SVG/PNG publication figure linter, JOURNAL.md spec library & visual self-healing MCP/Skill for Nature, Science, IEEE, NeurIPS, Cell & PNAS."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Far (wycjyfsy888-stack)" },
+]
+keywords = [
+    "scientific-visualization",
+    "publication-figures",
+    "linter",
+    "mcp",
+    "agent-skills",
+    "nature",
+    "ieee",
+    "neurips",
+    "colorblind-safe",
+    "pdf",
+    "svg",
+    "matplotlib",
+    "ggplot2",
+    "latex",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "PyMuPDF>=1.24.0",
+    "Pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.2.0",
+]
+dev = [
+    "matplotlib>=3.8.0",
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "build>=1.2.0",
+    "twine>=5.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/wycjyfsy888-stack/figgate"
+Repository = "https://github.com/wycjyfsy888-stack/figgate"
+Issues = "https://github.com/wycjyfsy888-stack/figgate/issues"
+
+[project.scripts]
+figgate = "figgate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+figgate = ["specs/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

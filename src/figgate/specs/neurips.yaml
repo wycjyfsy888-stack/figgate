@@ -1,0 +1,31 @@
+id: neurips
+name: "NeurIPS / ICML / ICLR"
+publisher: "ML Conferences (NeurIPS / ICML / ICLR)"
+single_column_mm: 139.7
+double_column_mm: 171.45
+max_height_mm: 228.6
+min_font_pt: 6.0
+max_font_pt: 14.0
+recommended_fonts:
+  - Times New Roman
+  - Computer Modern
+  - Helvetica
+  - DejaVu Sans
+panel_label_style: "parenthesized lowercase ((a), (b)) or subfigure captions"
+min_dpi_lineart: 300
+min_dpi_halftone: 300
+min_line_width_pt: 0.4
+ban_type3_fonts: true
+require_embedded_fonts: true
+min_cvd_delta_e2000: 12.0
+min_grayscale_delta_l: 10.0
+width_tolerance_pct: 18.0
+preferred_formats:
+  - pdf
+  - svg
+  - png
+official_guideline_url: "https://neurips.cc/Conferences/2025/PaperInformation/StyleFiles"
+notes:
+  - "NeurIPS single-column textwidth is 5.5 in (139.7 mm); ICML/ICLR full width is 6.75 in (171.45 mm)."
+  - "Vector PDF figures with embedded Type-42 fonts prevent blurry zoomed curves in OpenReview."
+  - "Axis labels and legends should match 8-10 pt body text when rendered at column width (>= 6 pt floor)."

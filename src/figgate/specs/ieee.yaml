@@ -1,0 +1,31 @@
+id: ieee
+name: "IEEE Transactions & Conferences"
+publisher: "IEEE"
+single_column_mm: 88.9
+double_column_mm: 181.9
+max_height_mm: 235.0
+min_font_pt: 6.0
+max_font_pt: 14.0
+recommended_fonts:
+  - Times New Roman
+  - Helvetica
+  - Arial
+  - DejaVu Sans
+panel_label_style: "parenthesized lowercase ((a), (b), (c))"
+min_dpi_lineart: 600
+min_dpi_halftone: 300
+min_line_width_pt: 0.5
+ban_type3_fonts: true
+require_embedded_fonts: true
+min_cvd_delta_e2000: 12.0
+min_grayscale_delta_l: 12.0
+width_tolerance_pct: 15.0
+preferred_formats:
+  - pdf
+  - eps
+  - png
+official_guideline_url: "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/"
+notes:
+  - "Column widths: 3.5 in (88.9 mm) single column, 7.16 in (181.9 mm) double column."
+  - "IEEE PDF eXpress strictly rejects Type-3 bitmap fonts and unembedded fonts."
+  - "Keep printed labels >= 8 pt (hard floor 6 pt) and ensure high grayscale print contrast."
