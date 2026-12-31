@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import csv
+from pathlib import Path
+
 import pytest
 
 from figgate.specs import list_journals, load_journal, render_journal_md, resolve_journal_and_layout
@@ -46,3 +49,26 @@ def test_render_journal_md_contains_contract_and_cross_language_snippets() -> No
     assert "exportgraphics" in md
     for jid in ("nature", "science", "ieee", "neurips", "cell", "pnas"):
         assert f"`{jid}`" in md
+
+
+def test_journal_coverage_ledger_matches_specs() -> None:
+    root = Path(__file__).resolve().parents[1]
+    csv_path = root / "docs" / "journal-coverage.csv"
+    md_path = root / "docs" / "journal-coverage.md"
+    assert csv_path.is_file()
+    assert md_path.is_file()
+
+    with csv_path.open(encoding="utf-8", newline="") as handle:
+        rows = {row["journal_id"]: row for row in csv.DictReader(handle)}
+
+    specs = list_journals()
+    assert set(rows) == {s.id for s in specs}
+    md_text = md_path.read_text(encoding="utf-8")
+    for spec in specs:
+        row = rows[spec.id]
+        assert float(row["single_column_mm"]) == pytest.approx(spec.single_column_mm)
+        assert float(row["double_column_mm"]) == pytest.approx(spec.double_column_mm)
+        assert float(row["min_font_pt"]) == pytest.approx(spec.min_font_pt)
+        assert int(row["min_dpi_halftone"]) == spec.min_dpi_halftone
+        assert int(row["min_dpi_lineart"]) == spec.min_dpi_lineart
+        assert f"`{spec.id}`" in md_text

@@ -86,7 +86,7 @@ uvx --from git+https://github.com/wycjyfsy888-stack/figgate.git figgate init
 | `cell` | Cell Press | 85.0 mm / 174.0 mm | >= 6.0 pt | 300 / 500 DPI | YES |
 | `pnas` | National Academy of Sciences | 87.0 mm / 178.0 mm | >= 6.0 pt | 300 / 600 DPI | YES |
 
-Aliases such as `--journal ieee_double`, `--journal icml`, and `--journal iclr` work out of the box. Run `figgate spec -o JOURNAL.md` to generate a self-contained spec sheet for your repository.
+Aliases such as `--journal ieee_double`, `--journal icml`, and `--journal iclr` work out of the box. Run `figgate spec -o JOURNAL.md` to generate a self-contained spec sheet for your repository, or inspect the auditable ledger in [`docs/journal-coverage.md`](./docs/journal-coverage.md) ([`CSV`](./docs/journal-coverage.csv)).
 
 ---
 
